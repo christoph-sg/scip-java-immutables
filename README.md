@@ -15,9 +15,9 @@ make rewrite-diff    # target/rewrite.diff: snapshot changes made by the rewrite
 
 ## Linking generated members
 
-scip-java links the generated `User#getEmail()` to `UserIF#getEmail()` because it overrides it, but on its own it has no link from `User#withEmail()`, `User.Builder#setEmail()`, or the field `User#email` back to that accessor. Two steps add those links:
+Sourcegraph only uploads documents whose paths are in Git, so the generated `User.java` under `target/` never reaches it, and go to definition on `.setEmail(...)` in `Main.java` has nowhere to go. Two steps give the generated members a definition in the hand-written value type:
 
 1. `@InjectGeneratedFrom` on the model package makes Immutables put `@GeneratedFrom(attribute = "getEmail")` on each generated field, builder initializer, and `with*` method. It has no effect as a meta-annotation on the style.
-2. [`tools/semanticdb-rewriter`](tools/semanticdb-rewriter) runs between scip-java's two phases. It reads that annotation from the SemanticDB files in `target/semanticdb-targetroot`, finds the accessor in the generated class's supertypes, and adds it to the member's `overridden_symbols` and `definition_relationships`. `scip-java index-semanticdb` then emits SCIP `implementation reference` and `definition` relationships, plus the inverse relationships on the accessor.
+2. [`tools/semanticdb-rewriter`](tools/semanticdb-rewriter) runs between scip-java's two phases. It reads that annotation from the SemanticDB files in `target/semanticdb-targetroot` and finds the accessor in the generated class's supertypes. Then it adds a definition occurrence of `User#Builder#setEmail()`, `User#withEmail()`, and `User#email` at `getEmail` in `UserIF.java`, with their symbol entries.
 
 The rewriter depends on scip-java's out-of-spec SemanticDB fields, so its `semanticdb-java` version must match `SCIP_JAVA_VERSION`.

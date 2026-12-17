@@ -2,7 +2,10 @@ package com.example.rewriter;
 
 import com.sourcegraph.semanticdb_javac.Semanticdb.AnnotationTree;
 import com.sourcegraph.semanticdb_javac.Semanticdb.AssignTree;
+import com.sourcegraph.semanticdb_javac.Semanticdb.Scope;
 import com.sourcegraph.semanticdb_javac.Semanticdb.SymbolInformation;
+import com.sourcegraph.semanticdb_javac.Semanticdb.SymbolOccurrence;
+import com.sourcegraph.semanticdb_javac.Semanticdb.SymbolOccurrence.Role;
 import com.sourcegraph.semanticdb_javac.Semanticdb.TextDocument;
 import com.sourcegraph.semanticdb_javac.Semanticdb.TextDocuments;
 import com.sourcegraph.semanticdb_javac.Semanticdb.Tree;
@@ -11,20 +14,26 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 /**
- * Links members that Immutables generated to the abstract accessor they came from, by rewriting
- * the SemanticDB files in a scip-java targetroot before {@code scip-java index-semanticdb}.
+ * Gives members that Immutables generated a definition in the hand-written value type, by
+ * rewriting the SemanticDB files in a scip-java targetroot before {@code scip-java
+ * index-semanticdb}.
  *
  * <p>For each symbol annotated with {@code @GeneratedFrom(attribute = "getEmail")}, it finds
- * {@code getEmail()} in the supertypes of the generated class and adds it to the symbol's
- * {@code overridden_symbols} (SCIP: is_implementation and is_reference) and
- * {@code definition_relationships} (SCIP: is_definition). Running it twice changes nothing.
+ * {@code getEmail()} in the supertypes of the generated class and adds a definition occurrence of
+ * the generated member at the range of {@code getEmail}'s definition in {@code UserIF.java},
+ * together with the member's symbol entry. Sourcegraph never sees the generated files, so this
+ * gives references such as {@code .setEmail(...)} in {@code Main.java} a definition to go to.
+ * Running it twice changes nothing.
  */
 public final class GeneratedFromRewriter {
   private static final String ANNOTATION = "com/example/style/GeneratedFrom#";
@@ -50,14 +59,16 @@ public final class GeneratedFromRewriter {
       }
     }
 
-    int linked = 0;
-    for (Map.Entry<Path, TextDocuments> file : files.entrySet()) {
-      TextDocuments.Builder docs = file.getValue().toBuilder();
-      boolean changed = false;
-      for (TextDocument.Builder doc : docs.getDocumentsBuilderList()) {
-        for (SymbolInformation.Builder info : doc.getSymbolsBuilderList()) {
+    Map<String, String> accessors = new TreeMap<>();
+    Map<String, SymbolInformation> members = new HashMap<>();
+    Map<String, List<SymbolInformation>> parameters = new HashMap<>();
+    for (TextDocuments docs : files.values()) {
+      for (TextDocument doc : docs.getDocumentsList()) {
+        Map<String, SymbolInformation> locals = new HashMap<>();
+        doc.getSymbolsList().stream().filter(info -> isLocal(info.getSymbol())).forEach(info -> locals.put(info.getSymbol(), info));
+        for (SymbolInformation info : doc.getSymbolsList()) {
           Optional<String> attribute = attribute(info.getAnnotationsList());
-          if (attribute.isEmpty()) {
+          if (attribute.isEmpty() || members.containsKey(info.getSymbol())) {
             continue;
           }
           String accessor = findAccessor(owner(info.getSymbol()), attribute.get() + "().");
@@ -65,22 +76,85 @@ public final class GeneratedFromRewriter {
             System.err.println("warning: no accessor " + attribute.get() + "() for " + info.getSymbol());
             continue;
           }
-          linked++;
-          if (!info.getOverriddenSymbolsList().contains(accessor)) {
-            info.addOverriddenSymbols(accessor);
-            changed = true;
-          }
-          if (!info.getDefinitionRelationshipsList().contains(accessor)) {
-            info.addDefinitionRelationships(accessor);
-            changed = true;
+          accessors.put(info.getSymbol(), accessor);
+          members.put(info.getSymbol(), info);
+          parameters.put(info.getSymbol(), parameterSymbols(info).stream().map(locals::get).filter(p -> p != null).toList());
+        }
+      }
+    }
+
+    int added = 0;
+    for (Map.Entry<Path, TextDocuments> file : files.entrySet()) {
+      TextDocuments.Builder docs = file.getValue().toBuilder();
+      for (TextDocument.Builder doc : docs.getDocumentsBuilderList()) {
+        Map<String, SymbolOccurrence> definitions = new HashMap<>();
+        doc.getOccurrencesList().stream().filter(occ -> occ.getRole() == Role.DEFINITION).forEach(occ -> definitions.put(occ.getSymbol(), occ));
+        Set<String> present = new HashSet<>();
+        doc.getSymbolsList().forEach(info -> present.add(info.getSymbol()));
+        for (Map.Entry<String, String> entry : accessors.entrySet()) {
+          SymbolOccurrence accessor = definitions.get(entry.getValue());
+          if (accessor != null && present.add(entry.getKey())) {
+            addDefinition(doc, accessor, members.get(entry.getKey()), parameters.get(entry.getKey()));
+            added++;
           }
         }
       }
-      if (changed) {
-        Files.write(file.getKey(), docs.build().toByteArray());
+      TextDocuments result = docs.build();
+      if (!result.equals(file.getValue())) {
+        Files.write(file.getKey(), result.toByteArray());
       }
     }
-    System.out.println("semanticdb-rewriter: linked " + linked + " generated members");
+    System.out.println("semanticdb-rewriter: added definitions for " + added + " of " + accessors.size() + " generated members");
+  }
+
+  /**
+   * Adds a definition of {@code member} at the range of {@code accessor}'s definition, with the
+   * member's symbol entry and its parameters: scip-java formats signatures from the document's own
+   * symbols, so without them the signature would read {@code setEmail()} instead of
+   * {@code setEmail(String email)}. Parameters are document-local, so they get fresh numbers.
+   */
+  private static void addDefinition(
+    TextDocument.Builder doc,
+    SymbolOccurrence accessor,
+    SymbolInformation member,
+    List<SymbolInformation> parameters
+  ) {
+    int next = nextLocal(doc);
+    Map<String, String> renamed = new HashMap<>();
+    for (SymbolInformation parameter : parameters) {
+      String local = "local" + next++;
+      renamed.put(parameter.getSymbol(), local);
+      doc.addSymbols(parameter.toBuilder().setSymbol(local));
+    }
+    SymbolInformation.Builder copy = member.toBuilder();
+    if (copy.getSignature().hasMethodSignature()) {
+      for (Scope.Builder scope : copy.getSignatureBuilder().getMethodSignatureBuilder().getParameterListsBuilderList()) {
+        List<String> symlinks = scope.getSymlinksList().stream().map(s -> renamed.getOrDefault(s, s)).toList();
+        scope.clearSymlinks().addAllSymlinks(symlinks);
+      }
+    }
+    doc.addSymbols(copy);
+    doc.addOccurrences(
+      SymbolOccurrence.newBuilder().setRange(accessor.getRange()).setSymbol(member.getSymbol()).setRole(Role.DEFINITION)
+    );
+  }
+
+  /** The value parameter symbols of a method. Immutables generates no generic members here. */
+  private static List<String> parameterSymbols(SymbolInformation info) {
+    return info.getSignature().getMethodSignature().getParameterListsList().stream()
+      .flatMap(scope -> scope.getSymlinksList().stream())
+      .toList();
+  }
+
+  private static int nextLocal(TextDocument.Builder doc) {
+    return Stream.concat(
+      doc.getSymbolsList().stream().map(SymbolInformation::getSymbol),
+      doc.getOccurrencesList().stream().map(SymbolOccurrence::getSymbol)
+    ).filter(GeneratedFromRewriter::isLocal).mapToInt(s -> Integer.parseInt(s.substring("local".length()))).max().orElse(-1) + 1;
+  }
+
+  private static boolean isLocal(String symbol) {
+    return symbol.startsWith("local");
   }
 
   /** The {@code attribute} value of a {@code @GeneratedFrom} annotation, if present. */

@@ -46,10 +46,34 @@
 //             display_name getId
 //             signature_documentation
 //             > public abstract long getId()
-//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setId(). implementation reference
 //             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getId(). implementation reference
-//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#id. implementation reference
-//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withId(). implementation reference
+//       ^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setId().
+//             kind Method
+//             display_name setId
+//             signature_documentation
+//             > @GeneratedFrom(attribute = "getId")
+//             > public final Builder setId(long id)
+//             documentation
+//             > Initializes the value for the {@link UserIF#getId() id} attribute.
+//             >  @param id The value for id 
+//             >  @return {@code this} builder for use in a chained invocation
+//       ^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#id.
+//             kind Field
+//             display_name id
+//             signature_documentation
+//             > @GeneratedFrom(attribute = "getId")
+//             > private final long id
+//       ^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withId().
+//             kind Method
+//             display_name withId
+//             signature_documentation
+//             > @GeneratedFrom(attribute = "getId")
+//             > public final User withId(long value)
+//             documentation
+//             > Copy the current immutable object by setting a value for the {@link UserIF#getId() id} attribute.
+//             >  A value equality check is used to prevent copying of the same value by returning {@code this}.
+//             >  @param value A new value for id
+//             >  @return A modified copy or the {@code this} object
 //              ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getId().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getEmail().
@@ -60,10 +84,34 @@
 //                  display_name getEmail
 //                  signature_documentation
 //                  > public abstract String getEmail()
-//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setEmail(). implementation reference
-//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#email. implementation reference
 //                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getEmail(). implementation reference
-//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withEmail(). implementation reference
+//         ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setEmail().
+//                  kind Method
+//                  display_name setEmail
+//                  signature_documentation
+//                  > @GeneratedFrom(attribute = "getEmail")
+//                  > public final Builder setEmail(String email)
+//                  documentation
+//                  > Initializes the value for the {@link UserIF#getEmail() email} attribute.
+//                  >  @param email The value for email 
+//                  >  @return {@code this} builder for use in a chained invocation
+//         ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#email.
+//                  kind Field
+//                  display_name email
+//                  signature_documentation
+//                  > @GeneratedFrom(attribute = "getEmail")
+//                  > private final String email
+//         ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withEmail().
+//                  kind Method
+//                  display_name withEmail
+//                  signature_documentation
+//                  > @GeneratedFrom(attribute = "getEmail")
+//                  > public final User withEmail(String value)
+//                  documentation
+//                  > Copy the current immutable object by setting a value for the {@link UserIF#getEmail() email} attribute.
+//                  >  An equals check used to prevent copying of the same value by returning {@code this}.
+//                  >  @param value A new value for email
+//                  >  @return A modified copy or the {@code this} object
 //                   ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getEmail().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#isActive().
@@ -73,10 +121,34 @@
 //                   display_name isActive
 //                   signature_documentation
 //                   > public abstract boolean isActive()
-//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setActive(). implementation reference
-//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#active. implementation reference
 //                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#isActive(). implementation reference
-//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withActive(). implementation reference
+//          ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setActive().
+//                   kind Method
+//                   display_name setActive
+//                   signature_documentation
+//                   > @GeneratedFrom(attribute = "isActive")
+//                   > public final Builder setActive(boolean active)
+//                   documentation
+//                   > Initializes the value for the {@link UserIF#isActive() active} attribute.
+//                   >  @param active The value for active 
+//                   >  @return {@code this} builder for use in a chained invocation
+//          ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#active.
+//                   kind Field
+//                   display_name active
+//                   signature_documentation
+//                   > @GeneratedFrom(attribute = "isActive")
+//                   > private final boolean active
+//          ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withActive().
+//                   kind Method
+//                   display_name withActive
+//                   signature_documentation
+//                   > @GeneratedFrom(attribute = "isActive")
+//                   > public final User withActive(boolean value)
+//                   documentation
+//                   > Copy the current immutable object by setting a value for the {@link UserIF#isActive() active} attribute.
+//                   >  A value equality check is used to prevent copying of the same value by returning {@code this}.
+//                   >  @param value A new value for active
+//                   >  @return A modified copy or the {@code this} object
 //                    ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#isActive().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getNickname().
@@ -88,12 +160,54 @@
 //                               display_name getNickname
 //                               signature_documentation
 //                               > public abstract Optional<String> getNickname()
-//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname(). implementation reference
-//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname(+1). implementation reference
 //                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getNickname(). implementation reference
-//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#nickname. implementation reference
-//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname(). implementation reference
-//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname(+1). implementation reference
+//                   ^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname().
+//                               kind Method
+//                               display_name setNickname
+//                               signature_documentation
+//                               > @GeneratedFrom(attribute = "getNickname")
+//                               > public final Builder setNickname(String nickname)
+//                               documentation
+//                               > Initializes the optional value {@link UserIF#getNickname() nickname} to nickname.
+//                               >  @param nickname The value for nickname
+//                               >  @return {@code this} builder for chained invocation
+//                   ^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname(+1).
+//                               kind Method
+//                               display_name setNickname
+//                               signature_documentation
+//                               > @GeneratedFrom(attribute = "getNickname")
+//                               > public final Builder setNickname(Optional<String> nickname)
+//                               documentation
+//                               > Initializes the optional value {@link UserIF#getNickname() nickname} to nickname.
+//                               >  @param nickname The value for nickname
+//                               >  @return {@code this} builder for use in a chained invocation
+//                   ^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#nickname.
+//                               kind Field
+//                               display_name nickname
+//                               signature_documentation
+//                               > @GeneratedFrom(attribute = "getNickname")
+//                               > private final String nickname
+//                   ^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname().
+//                               kind Method
+//                               display_name withNickname
+//                               signature_documentation
+//                               > @GeneratedFrom(attribute = "getNickname")
+//                               > public final User withNickname(String value)
+//                               documentation
+//                               > Copy the current immutable object by setting a <em>present</em> value for the optional {@link UserIF#getNickname() nickname} attribute.
+//                               >  @param value The value for nickname
+//                               >  @return A modified copy or {@code this} if not changed
+//                   ^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname(+1).
+//                               kind Method
+//                               display_name withNickname
+//                               signature_documentation
+//                               > @GeneratedFrom(attribute = "getNickname")
+//                               > public final User withNickname(Optional<String> optional)
+//                               documentation
+//                               > Copy the current immutable object by setting an optional value for the {@link UserIF#getNickname() nickname} attribute.
+//                               >  An equality check is used on inner value to prevent copying of the same value by returning {@code this}.
+//                               >  @param optional An optional value for nickname
+//                               >  @return A modified copy or {@code this} if not changed
 //                                ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getNickname().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getRoles().
@@ -105,14 +219,74 @@
 //                        display_name getRoles
 //                        signature_documentation
 //                        > public abstract List<String> getRoles()
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addAllRoles(). implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles(). implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles(+1). implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setRoles(). implementation reference
 //                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getRoles(). implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#roles. implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles(). implementation reference
-//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles(+1). implementation reference
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addAllRoles().
+//                        kind Method
+//                        display_name addAllRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final Builder addAllRoles(Iterable<String> elements)
+//                        documentation
+//                        > Adds elements to {@link UserIF#getRoles() roles} list.
+//                        >  @param elements An iterable of roles elements
+//                        >  @return {@code this} builder for use in a chained invocation
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles().
+//                        kind Method
+//                        display_name addRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final Builder addRoles(String element)
+//                        documentation
+//                        > Adds one element to {@link UserIF#getRoles() roles} list.
+//                        >  @param element A roles element
+//                        >  @return {@code this} builder for use in a chained invocation
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles(+1).
+//                        kind Method
+//                        display_name addRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final Builder addRoles(String[] elements)
+//                        documentation
+//                        > Adds elements to {@link UserIF#getRoles() roles} list.
+//                        >  @param elements An array of roles elements
+//                        >  @return {@code this} builder for use in a chained invocation
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setRoles().
+//                        kind Method
+//                        display_name setRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final Builder setRoles(Iterable<String> elements)
+//                        documentation
+//                        > Sets or replaces all elements for {@link UserIF#getRoles() roles} list.
+//                        >  @param elements An iterable of roles elements
+//                        >  @return {@code this} builder for use in a chained invocation
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#roles.
+//                        kind Field
+//                        display_name roles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > private final List<String> roles
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles().
+//                        kind Method
+//                        display_name withRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final User withRoles(String[] elements)
+//                        documentation
+//                        > Copy the current immutable object with elements that replace the content of {@link UserIF#getRoles() roles}.
+//                        >  @param elements The elements to set
+//                        >  @return A modified copy of {@code this} object
+//               ^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles(+1).
+//                        kind Method
+//                        display_name withRoles
+//                        signature_documentation
+//                        > @GeneratedFrom(attribute = "getRoles")
+//                        > public final User withRoles(Iterable<String> elements)
+//                        documentation
+//                        > Copy the current immutable object with elements that replace the content of {@link UserIF#getRoles() roles}.
+//                        >  A shallow reference equality check is used to prevent copying of the same value by returning {@code this}.
+//                        >  @param elements An iterable of roles elements to set
+//                        >  @return A modified copy or {@code this} if not changed
 //                         ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getRoles().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getLoginCount().
@@ -126,10 +300,35 @@
 //                            signature_documentation
 //                            > @Default
 //                            > public default int getLoginCount()
-//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setLoginCount(). implementation reference
 //                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getLoginCount(). implementation reference
-//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#loginCount. implementation reference
-//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withLoginCount(). implementation reference
+//              ^^^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setLoginCount().
+//                            kind Method
+//                            display_name setLoginCount
+//                            signature_documentation
+//                            > @GeneratedFrom(attribute = "getLoginCount")
+//                            > public final Builder setLoginCount(int loginCount)
+//                            documentation
+//                            > Initializes the value for the {@link UserIF#getLoginCount() loginCount} attribute.
+//                            >  <p><em>If not set, this attribute will have a default value as returned by the initializer of {@link UserIF#getLoginCount() loginCount}.</em>
+//                            >  @param loginCount The value for loginCount 
+//                            >  @return {@code this} builder for use in a chained invocation
+//              ^^^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#loginCount.
+//                            kind Field
+//                            display_name loginCount
+//                            signature_documentation
+//                            > @GeneratedFrom(attribute = "getLoginCount")
+//                            > private final int loginCount
+//              ^^^^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withLoginCount().
+//                            kind Method
+//                            display_name withLoginCount
+//                            signature_documentation
+//                            > @GeneratedFrom(attribute = "getLoginCount")
+//                            > public final User withLoginCount(int value)
+//                            documentation
+//                            > Copy the current immutable object by setting a value for the {@link UserIF#getLoginCount() loginCount} attribute.
+//                            >  A value equality check is used to prevent copying of the same value by returning {@code this}.
+//                            >  @param value A new value for loginCount
+//                            >  @return A modified copy or the {@code this} object
       return 0;
     }
 //  ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getLoginCount().

@@ -48,10 +48,34 @@
 //                                 display_name getName
 //                                 signature_documentation
 //                                 > public abstract String getName()
-//                                 relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#setName(). implementation reference
 //                                 relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#getName(). implementation reference
-//                                 relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#name. implementation reference
-//                                 relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withName(). implementation reference
+//                         ^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#setName().
+//                                 kind Method
+//                                 display_name setName
+//                                 signature_documentation
+//                                 > @GeneratedFrom(attribute = "getName")
+//                                 > public final Builder setName(String name)
+//                                 documentation
+//                                 > Initializes the value for the {@link AbstractTeam#getName() name} attribute.
+//                                 >  @param name The value for name 
+//                                 >  @return {@code this} builder for use in a chained invocation
+//                         ^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#name.
+//                                 kind Field
+//                                 display_name name
+//                                 signature_documentation
+//                                 > @GeneratedFrom(attribute = "getName")
+//                                 > private final String name
+//                         ^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withName().
+//                                 kind Method
+//                                 display_name withName
+//                                 signature_documentation
+//                                 > @GeneratedFrom(attribute = "getName")
+//                                 > public final Team withName(String value)
+//                                 documentation
+//                                 > Copy the current immutable object by setting a value for the {@link AbstractTeam#getName() name} attribute.
+//                                 >  An equals check used to prevent copying of the same value by returning {@code this}.
+//                                 >  @param value A new value for name
+//                                 >  @return A modified copy or the {@code this} object
 //                                  ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getName().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers().
@@ -63,14 +87,74 @@
 //                                        display_name getMembers
 //                                        signature_documentation
 //                                        > public abstract List<User> getMembers()
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addAllMembers(). implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addMembers(). implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addMembers(+1). implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#setMembers(). implementation reference
 //                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#getMembers(). implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#members. implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withMembers(). implementation reference
-//                                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withMembers(+1). implementation reference
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addAllMembers().
+//                                        kind Method
+//                                        display_name addAllMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Builder addAllMembers(Iterable<? extends User> elements)
+//                                        documentation
+//                                        > Adds elements to {@link AbstractTeam#getMembers() members} list.
+//                                        >  @param elements An iterable of members elements
+//                                        >  @return {@code this} builder for use in a chained invocation
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addMembers().
+//                                        kind Method
+//                                        display_name addMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Builder addMembers(User element)
+//                                        documentation
+//                                        > Adds one element to {@link AbstractTeam#getMembers() members} list.
+//                                        >  @param element A members element
+//                                        >  @return {@code this} builder for use in a chained invocation
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#addMembers(+1).
+//                                        kind Method
+//                                        display_name addMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Builder addMembers(User[] elements)
+//                                        documentation
+//                                        > Adds elements to {@link AbstractTeam#getMembers() members} list.
+//                                        >  @param elements An array of members elements
+//                                        >  @return {@code this} builder for use in a chained invocation
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#Builder#setMembers().
+//                                        kind Method
+//                                        display_name setMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Builder setMembers(Iterable<? extends User> elements)
+//                                        documentation
+//                                        > Sets or replaces all elements for {@link AbstractTeam#getMembers() members} list.
+//                                        >  @param elements An iterable of members elements
+//                                        >  @return {@code this} builder for use in a chained invocation
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#members.
+//                                        kind Field
+//                                        display_name members
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > private final List<User> members
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withMembers().
+//                                        kind Method
+//                                        display_name withMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Team withMembers(User[] elements)
+//                                        documentation
+//                                        > Copy the current immutable object with elements that replace the content of {@link AbstractTeam#getMembers() members}.
+//                                        >  @param elements The elements to set
+//                                        >  @return A modified copy of {@code this} object
+//                             ^^^^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#withMembers(+1).
+//                                        kind Method
+//                                        display_name withMembers
+//                                        signature_documentation
+//                                        > @GeneratedFrom(attribute = "getMembers")
+//                                        > public final Team withMembers(Iterable<? extends User> elements)
+//                                        documentation
+//                                        > Copy the current immutable object with elements that replace the content of {@link AbstractTeam#getMembers() members}.
+//                                        >  A shallow reference equality check is used to prevent copying of the same value by returning {@code this}.
+//                                        >  @param elements An iterable of members elements to set
+//                                        >  @return A modified copy or {@code this} if not changed
 //                                         ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getSize().
@@ -85,7 +169,12 @@
 //                     > @Derived
 //                     > public int getSize()
 //                     relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#getSize(). implementation reference
-//                     relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#size. implementation reference
+//             ^^^^^^^ definition semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#size.
+//                     kind Field
+//                     display_name size
+//                     signature_documentation
+//                     > @GeneratedFrom(attribute = "getSize")
+//                     > private final int size
       return getMembers().size();
 //           ^^^^^^^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers().
 //                        ^^^^ reference semanticdb maven jdk 21 java/util/List#size().
