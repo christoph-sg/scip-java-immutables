@@ -8,6 +8,7 @@ Requires JDK 17+ and Maven. `make tools` downloads pinned scip-java and scip bin
 make index           # scip-java index, link generated members, re-convert -> index.scip
 make snapshot        # regenerate snapshots/ from the index
 make check-snapshot  # fail if snapshots/ differs from what is committed
+make rewrite-diff    # target/rewrite.diff: snapshot changes made by the rewrite step
 ```
 
 `snapshots/` holds the golden output of `scip snapshot`, including the Immutables-generated sources under `snapshots/target/generated-sources/`. The JDK major version appears in symbols (`jdk 21`), so regenerate snapshots with the same JDK.
