@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { echo "==> $1"; SECONDS=0; }
+done_step() { echo "    took ${SECONDS}s"; }
+
+step "System packages (JDK 21, Maven)"
+missing=()
+for pkg in openjdk-21-jdk-headless maven; do
+  dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" || missing+=("$pkg")
+done
+if [ ${#missing[@]} -gt 0 ]; then
+  sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}"
+fi
+done_step
+
+step "scip-java and scip CLI"
+make tools
+done_step
+
+step "Maven dependencies and plugins"
+mvn -B -q verify -DskipTests
+done_step

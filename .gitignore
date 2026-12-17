@@ -1,0 +1,4 @@
+target/
+.tools/
+index.scip
+.amp/portals/*
