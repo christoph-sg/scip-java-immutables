@@ -5,11 +5,18 @@ A small Maven project whose value types use [Immutables](https://immutables.gith
 Requires JDK 17+ and Maven. `make tools` downloads pinned scip-java and scip binaries into `.tools/`.
 
 ```sh
-make index           # scip-java index -> index.scip
+make index           # scip-java index, link generated members, re-convert -> index.scip
 make snapshot        # regenerate snapshots/ from the index
 make check-snapshot  # fail if snapshots/ differs from what is committed
 ```
 
 `snapshots/` holds the golden output of `scip snapshot`, including the Immutables-generated sources under `snapshots/target/generated-sources/`. The JDK major version appears in symbols (`jdk 21`), so regenerate snapshots with the same JDK.
 
-The generated `User#getEmail()` already has an `implementation` relationship to `UserIF#getEmail()`, but `User#withEmail()` and `User.Builder#setEmail()` have no link back to the property they set.
+## Linking generated members
+
+scip-java links the generated `User#getEmail()` to `UserIF#getEmail()` because it overrides it, but on its own it has no link from `User#withEmail()`, `User.Builder#setEmail()`, or the field `User#email` back to that accessor. Two steps add those links:
+
+1. `@InjectGeneratedFrom` on the model package makes Immutables put `@GeneratedFrom(attribute = "getEmail")` on each generated field, builder initializer, and `with*` method. It has no effect as a meta-annotation on the style.
+2. [`tools/semanticdb-rewriter`](tools/semanticdb-rewriter) runs between scip-java's two phases. It reads that annotation from the SemanticDB files in `target/semanticdb-targetroot`, finds the accessor in the generated class's supertypes, and adds it to the member's `overridden_symbols` and `definition_relationships`. `scip-java index-semanticdb` then emits SCIP `implementation reference` and `definition` relationships, plus the inverse relationships on the accessor.
+
+The rewriter depends on scip-java's out-of-spec SemanticDB fields, so its `semanticdb-java` version must match `SCIP_JAVA_VERSION`.

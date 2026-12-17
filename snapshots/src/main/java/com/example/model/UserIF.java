@@ -46,7 +46,10 @@
 //             display_name getId
 //             signature_documentation
 //             > public abstract long getId()
+//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setId(). implementation reference
 //             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getId(). implementation reference
+//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#id. implementation reference
+//             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withId(). implementation reference
 //              ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getId().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getEmail().
@@ -57,7 +60,10 @@
 //                  display_name getEmail
 //                  signature_documentation
 //                  > public abstract String getEmail()
+//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setEmail(). implementation reference
+//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#email. implementation reference
 //                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getEmail(). implementation reference
+//                  relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withEmail(). implementation reference
 //                   ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getEmail().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#isActive().
@@ -67,7 +73,10 @@
 //                   display_name isActive
 //                   signature_documentation
 //                   > public abstract boolean isActive()
+//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setActive(). implementation reference
+//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#active. implementation reference
 //                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#isActive(). implementation reference
+//                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withActive(). implementation reference
 //                    ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#isActive().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getNickname().
@@ -79,7 +88,12 @@
 //                               display_name getNickname
 //                               signature_documentation
 //                               > public abstract Optional<String> getNickname()
+//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname(). implementation reference
+//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setNickname(+1). implementation reference
 //                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getNickname(). implementation reference
+//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#nickname. implementation reference
+//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname(). implementation reference
+//                               relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withNickname(+1). implementation reference
 //                                ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getNickname().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getRoles().
@@ -91,7 +105,14 @@
 //                        display_name getRoles
 //                        signature_documentation
 //                        > public abstract List<String> getRoles()
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addAllRoles(). implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles(). implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#addRoles(+1). implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setRoles(). implementation reference
 //                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getRoles(). implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#roles. implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles(). implementation reference
+//                        relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withRoles(+1). implementation reference
 //                         ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getRoles().
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getLoginCount().
@@ -105,7 +126,10 @@
 //                            signature_documentation
 //                            > @Default
 //                            > public default int getLoginCount()
+//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#Builder#setLoginCount(). implementation reference
 //                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#getLoginCount(). implementation reference
+//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#loginCount. implementation reference
+//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#withLoginCount(). implementation reference
       return 0;
     }
 //  ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/UserIF#getLoginCount().

@@ -1,4 +1,5 @@
-target/
+/target/
+/tools/*/target/
 .tools/
 index.scip
 .amp/portals/*

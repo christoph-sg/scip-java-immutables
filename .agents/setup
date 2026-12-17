@@ -16,8 +16,8 @@ if [ ${#missing[@]} -gt 0 ]; then
 fi
 done_step
 
-step "scip-java and scip CLI"
-make tools
+step "scip-java, scip CLI, and SemanticDB rewriter"
+make tools rewriter
 done_step
 
 step "Maven dependencies and plugins"
