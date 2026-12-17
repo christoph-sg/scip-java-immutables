@@ -22,6 +22,11 @@
       <artifactId>semanticdb-java</artifactId>
       <version>${scip-java.version}</version>
     </dependency>
+    <dependency>
+      <groupId>com.sourcegraph</groupId>
+      <artifactId>scip-java-proto</artifactId>
+      <version>${scip-java.version}</version>
+    </dependency>
   </dependencies>
 
   <build>

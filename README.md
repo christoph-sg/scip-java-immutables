@@ -15,9 +15,10 @@ make rewrite-diff    # target/rewrite.diff: snapshot changes made by the rewrite
 
 ## Linking generated members
 
-Sourcegraph only uploads documents whose paths are in Git, so the generated `User.java` under `target/` never reaches it, and go to definition on `.setEmail(...)` in `Main.java` has nowhere to go. Two steps give the generated members a definition in the hand-written value type:
+Sourcegraph only uploads documents whose paths are in Git, so the generated `User.java` under `target/` never reaches it. Go to definition reads `is_definition` relationships from the symbol entry in the document where you click, so `.setEmail(...)` in `Main.java` needs an entry for `User#Builder#setEmail()` that points at `UserIF#getEmail()`. Three steps provide it:
 
 1. `@InjectGeneratedFrom` on the model package makes Immutables put `@GeneratedFrom(attribute = "getEmail")` on each generated field, builder initializer, and `with*` method. It has no effect as a meta-annotation on the style.
-2. [`tools/semanticdb-rewriter`](tools/semanticdb-rewriter) runs between scip-java's two phases. It reads that annotation from the SemanticDB files in `target/semanticdb-targetroot` and finds the accessor in the generated class's supertypes. Then it adds a definition occurrence of `User#Builder#setEmail()`, `User#withEmail()`, and `User#email` at `getEmail` in `UserIF.java`, with their symbol entries.
+2. `GeneratedFromRewriter` in [`tools/semanticdb-rewriter`](tools/semanticdb-rewriter) runs between scip-java's two phases. It reads that annotation from the SemanticDB files in `target/semanticdb-targetroot`, finds the accessor in the generated class's supertypes, and adds it to the member's `definition_relationships`. `scip-java index-semanticdb` turns that into an `is_definition` relationship.
+3. `ExternalSymbols` copies those entries into the index's `external_symbols` (snapshot: `snapshots/external_symbols.txt`). On upload, Sourcegraph injects an external symbol into every document that references it and has no entry of its own.
 
-The rewriter depends on scip-java's out-of-spec SemanticDB fields, so its `semanticdb-java` version must match `SCIP_JAVA_VERSION`.
+The rewriter depends on scip-java's out-of-spec SemanticDB fields, so its scip-java dependencies must match `SCIP_JAVA_VERSION`.
