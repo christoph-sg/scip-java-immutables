@@ -78,7 +78,6 @@
 //                            signature_documentation
 //                            > @GeneratedFrom(attribute = "getName")
 //                            > private final String name
-//                            relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getName(). definition
 //                           ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#name.
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#members.
     @GeneratedFrom(attribute = "getMembers")
@@ -93,7 +92,6 @@
 //                                   signature_documentation
 //                                   > @GeneratedFrom(attribute = "getMembers")
 //                                   > private final List<User> members
-//                                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                  ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#members.
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#size.
     @GeneratedFrom(attribute = "getSize")
@@ -106,7 +104,6 @@
 //                                   signature_documentation
 //                                   > @GeneratedFrom(attribute = "getSize")
 //                                   > private final int size
-//                                   relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getSize(). definition
 //                                  ⌃ enclosing_range_end semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#size.
   
 //  ⌄ enclosing_range_start semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/Team#`<init>`().
@@ -236,7 +233,6 @@
 //                             >  An equals check used to prevent copying of the same value by returning {@code this}.
 //                             >  @param value A new value for name
 //                             >  @return A modified copy or the {@code this} object
-//                             relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getName(). definition
 //                             ^^^^^^ reference semanticdb maven jdk 21 java/lang/String#
 //                                    ^^^^^ definition local 2
 //                                          display_name value
@@ -290,7 +286,6 @@
 //                                > Copy the current immutable object with elements that replace the content of {@link AbstractTeam#getMembers() members}.
 //                                >  @param elements The elements to set
 //                                >  @return A modified copy of {@code this} object
-//                                relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                        ^^^^^^^^ definition local 4
 //                                                 display_name elements
@@ -345,7 +340,6 @@
 //                                >  A shallow reference equality check is used to prevent copying of the same value by returning {@code this}.
 //                                >  @param elements An iterable of members elements to set
 //                                >  @return A modified copy or {@code this} if not changed
-//                                relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                ^^^^^^^^ reference semanticdb maven jdk 21 java/lang/Iterable#
 //                                                   ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                                         ^^^^^^^^ definition local 6
@@ -748,7 +742,6 @@
 //                                 > Initializes the value for the {@link AbstractTeam#getName() name} attribute.
 //                                 >  @param name The value for name 
 //                                 >  @return {@code this} builder for use in a chained invocation
-//                                 relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getName(). definition
 //                                 ^^^^^^ reference semanticdb maven jdk 21 java/lang/String#
 //                                        ^^^^ definition local 13
 //                                             display_name name
@@ -790,7 +783,6 @@
 //                                    > Adds one element to {@link AbstractTeam#getMembers() members} list.
 //                                    >  @param element A members element
 //                                    >  @return {@code this} builder for use in a chained invocation
-//                                    relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                    ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                         ^^^^^^^ definition local 14
 //                                                 display_name element
@@ -830,7 +822,6 @@
 //                                    > Adds elements to {@link AbstractTeam#getMembers() members} list.
 //                                    >  @param elements An array of members elements
 //                                    >  @return {@code this} builder for use in a chained invocation
-//                                    relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                    ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                            ^^^^^^^^ definition local 15
 //                                                     display_name elements
@@ -883,7 +874,6 @@
 //                                    > Sets or replaces all elements for {@link AbstractTeam#getMembers() members} list.
 //                                    >  @param elements An iterable of members elements
 //                                    >  @return {@code this} builder for use in a chained invocation
-//                                    relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                    ^^^^^^^^ reference semanticdb maven jdk 21 java/lang/Iterable#
 //                                                       ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                                             ^^^^^^^^ definition local 17
@@ -923,7 +913,6 @@
 //                                       > Adds elements to {@link AbstractTeam#getMembers() members} list.
 //                                       >  @param elements An iterable of members elements
 //                                       >  @return {@code this} builder for use in a chained invocation
-//                                       relationship semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/AbstractTeam#getMembers(). definition
 //                                       ^^^^^^^^ reference semanticdb maven jdk 21 java/lang/Iterable#
 //                                                          ^^^^ reference semanticdb maven maven/com.example/scip-java-immutables 0.1.0-SNAPSHOT com/example/model/User#
 //                                                                ^^^^^^^^ definition local 18

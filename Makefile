@@ -29,14 +29,12 @@ $(SCIP):
 	mkdir -p $(TOOLS)
 	curl -fsSL --compressed https://github.com/scip-code/scip/releases/download/$(SCIP_VERSION)/scip-linux-amd64.tar.gz | tar xz -C $(TOOLS) scip
 
-# Build and index, link generated members in the SemanticDB files, convert them again, and copy
-# the linked entries into external_symbols, which Sourcegraph injects into referencing documents.
+# Build and index, link generated members in the SemanticDB files, then convert them again.
 # $(PLAIN_INDEX) keeps the index without the rewrite.
 index: tools rewriter
 	$(SCIP_JAVA) index --output $(PLAIN_INDEX)
 	java -jar $(REWRITER_JAR) $(TARGETROOT)
 	$(SCIP_JAVA) index-semanticdb --output index.scip $(TARGETROOT)
-	java -cp $(REWRITER_JAR) com.example.rewriter.ExternalSymbols index.scip
 
 # --strict=false: scip's strict symbol formatter rejects scip-java's documents with an empty error.
 snapshot: index
